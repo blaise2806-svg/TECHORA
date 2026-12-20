@@ -1,73 +1,56 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="TECHORA — discover practical technology e-books in AI, programming, cybersecurity and more.">
-  <title>TECHORA — Digital Books</title>
-  <link rel="icon" href="assets/techora-logo.png">
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#071326">
+  <title>TECHORA — Learn. Build. Innovate.</title>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <header class="site-header">
-    <a class="brand" href="#home" aria-label="TECHORA home">
-      <img src="assets/techora-logo.png" alt="" class="brand-mark">
-      <span>TECHORA</span>
-    </a>
-    <button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
-    <nav class="nav">
-      <a href="#books">Books</a><a href="#categories">Categories</a><a href="#about">About</a>
-      <a class="nav-cta" href="mailto:hello@techora.example">Contact</a>
-    </nav>
-  </header>
+<header class="topbar">
+  <a class="brand" href="#"><span class="brand-mark">T</span><span>TECHORA<small>LEARN • BUILD • INNOVATE</small></span></a>
+  <nav><a href="#store">Explore books</a><a href="#about">About</a></nav>
+  <div class="top-actions"><button class="ghost" id="cartToggle">Cart <b id="cartCount">0</b></button><button class="primary small" id="adminOpen">Admin</button></div>
+</header>
+<main>
+  <section class="hero">
+    <div class="hero-copy"><span class="eyebrow">YOUR DIGITAL KNOWLEDGE STORE</span>
+      <h1>Knowledge that moves<br><em>technology forward.</em></h1>
+      <p>Discover practical e-books to help you understand technology, develop new skills and build what comes next.</p>
+      <a class="primary cta" href="#store">Explore the bookstore <span>→</span></a>
+      <div class="hero-meta"><span>✦ Curated digital learning</span><span>✦ Instant access after purchase</span></div>
+    </div>
+    <div class="hero-art" aria-label="Decorative book illustration"><div class="orbit orbit-a"></div><div class="orbit orbit-b"></div><div class="book book-back"></div><div class="book book-front"><span>TECH<br>KNOWLEDGE</span><b>01</b></div><div class="glow"></div></div>
+  </section>
+  <section class="trust-strip"><span>LEARN AT YOUR PACE</span><i></i><span>BUILD REAL-WORLD SKILLS</span><i></i><span>STAY AHEAD</span></section>
+  <section class="store section" id="store">
+    <div class="section-head"><div><span class="eyebrow">THE LIBRARY</span><h2>Explore the bookstore</h2><p>Find your next idea, skill or breakthrough.</p></div><div class="search-wrap"><input id="search" type="search" placeholder="Search e-books…"></div></div>
+    <div class="filters" id="filters">
+      <button class="filter active" data-category="All">All books</button><button class="filter" data-category="Artificial Intelligence">AI</button><button class="filter" data-category="Programming">Programming</button><button class="filter" data-category="Cybersecurity">Cybersecurity</button><button class="filter" data-category="Web Development">Web development</button><button class="filter" data-category="Other">Other</button>
+    </div>
+    <div class="book-grid" id="bookGrid"><div class="empty-state">Your bookstore is ready. New books will appear here when you publish them from the Admin dashboard.</div></div>
+  </section>
+  <section class="about section" id="about"><div class="about-symbol">T<span>✦</span></div><div><span class="eyebrow">ABOUT TECHORA</span><h2>Learn something today.<br><em>Build something tomorrow.</em></h2><p>TECHORA is a digital knowledge brand offering practical technology e-books across artificial intelligence, programming, cybersecurity and more. Our mission is to make useful technology knowledge accessible to curious minds and ambitious builders.</p></div></section>
+  <section class="newsletter"><span class="eyebrow">KEEP LEARNING</span><h2>Ideas worth exploring.</h2><p>Discover new digital guides and practical resources as the TECHORA library grows.</p><a href="#store" class="text-link">Browse the library →</a></section>
+</main>
+<footer><a class="brand" href="#"><span class="brand-mark">T</span><span>TECHORA<small>LEARN • BUILD • INNOVATE</small></span></a><span>© <span id="year"></span> TECHORA. All rights reserved.</span></footer>
 
-  <main id="home">
-    <section class="hero">
-      <div class="hero-copy">
-        <p class="eyebrow">YOUR DIGITAL KNOWLEDGE HUB</p>
-        <h1>Learn today.<br><span>Build tomorrow.</span></h1>
-        <p class="hero-text">Explore practical technology e-books that help you understand new ideas, develop real skills and keep moving forward.</p>
-        <a class="button" href="#books">Explore the library <span>→</span></a>
-        <p class="hero-note">AI · Programming · Cybersecurity · Digital Skills</p>
-      </div>
-      <div class="hero-art">
-        <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
-        <div class="book-stack">
-          <div class="book book-back"><small>TECHORA GUIDE</small><b>THE FUTURE<br>OF AI</b><span>01 / INNOVATION</span></div>
-          <div class="book book-front"><small>TECHORA LEARNING</small><b>CODE<br>YOUR IDEAS</b><span>02 / PROGRAMMING</span></div>
-        </div>
-        <div class="glow-dot"></div>
-      </div>
-    </section>
+<div class="overlay" id="adminModal"><section class="modal admin-modal"><button class="close" data-close="adminModal">×</button><div class="modal-heading"><span class="eyebrow">STORE MANAGEMENT</span><h2>Admin dashboard</h2><p>Add and manage the digital books displayed in your store.</p></div>
+  <div class="admin-tabs"><button class="tab active" data-tab="uploadPanel">Add a book</button><button class="tab" data-tab="managePanel">Manage books <span id="manageCount">0</span></button></div>
+  <div id="uploadPanel" class="tab-panel">
+    <form id="bookForm" class="book-form">
+      <label>Book title<input name="title" required maxlength="100" placeholder="e.g. Introduction to Artificial Intelligence"></label>
+      <div class="form-row"><label>Category<select name="category"><option>Artificial Intelligence</option><option>Programming</option><option>Cybersecurity</option><option>Web Development</option><option>Other</option></select></label><label>Price (USD)<input name="price" type="number" min="0" step="0.01" required placeholder="9.99"></label></div>
+      <label>Short description<textarea name="description" rows="3" maxlength="400" placeholder="What will readers learn from this book?"></textarea></label>
+      <div class="form-row"><label>Book file (PDF or EPUB)<input name="bookFile" type="file" accept=".pdf,.epub,application/pdf,application/epub+zip" required></label><label>Cover image (optional)<input name="cover" type="file" accept="image/*"></label></div>
+      <div class="upload-note">Prototype storage: files are saved in this browser on this device. Cloud storage and secure customer delivery must be connected before taking real payments.</div>
+      <button class="primary full" type="submit">Save book to library <span>→</span></button>
+    </form>
+  </div>
+  <div id="managePanel" class="tab-panel hidden"><div id="manageList" class="manage-list"></div></div>
+</section></div>
 
-    <section class="trust-strip">
-      <span>KNOWLEDGE THAT MOVES YOU FORWARD</span><span>LEARN • BUILD • INNOVATE</span>
-    </section>
-
-    <section class="section" id="categories">
-      <div class="section-heading"><p class="eyebrow">EXPLORE YOUR INTERESTS</p><h2>Technology, made <span>understandable.</span></h2></div>
-      <div class="category-grid">
-        <article class="category-card"><div class="category-icon">✳</div><h3>Artificial Intelligence</h3><p>Discover AI concepts, tools and practical applications.</p></article>
-        <article class="category-card"><div class="category-icon">&lt;/&gt;</div><h3>Programming</h3><p>Build your coding knowledge one concept at a time.</p></article>
-        <article class="category-card"><div class="category-icon">⌁</div><h3>Cybersecurity</h3><p>Learn about safer systems and digital protection.</p></article>
-        <article class="category-card"><div class="category-icon">▦</div><h3>Web & Software</h3><p>Explore websites, apps and modern software skills.</p></article>
-      </div>
-    </section>
-
-    <section class="section books-section" id="books">
-      <div class="section-heading"><p class="eyebrow">THE TECHORA LIBRARY</p><h2>Knowledge for your <span>next step.</span></h2><p class="section-intro">Our digital library is growing. These sample titles show how your future book collection can be presented.</p></div>
-      <div class="book-grid">
-        <article class="product-card"><div class="cover cover-ai"><span>TECHORA / 001</span><b>INTRODUCTION<br>TO AI</b><small>ARTIFICIAL INTELLIGENCE</small></div><div class="product-info"><p class="tag">AI & MACHINE LEARNING</p><h3>Introduction to Artificial Intelligence</h3><p>Begin exploring the ideas behind modern AI.</p><span class="coming-soon">Coming soon</span></div></article>
-        <article class="product-card"><div class="cover cover-code"><span>TECHORA / 002</span><b>LEARN<br>TO CODE</b><small>PROGRAMMING FOUNDATIONS</small></div><div class="product-info"><p class="tag">PROGRAMMING</p><h3>Programming Foundations</h3><p>Build a strong foundation in coding concepts.</p><span class="coming-soon">Coming soon</span></div></article>
-        <article class="product-card"><div class="cover cover-cyber"><span>TECHORA / 003</span><b>CYBER<br>SAFETY</b><small>SECURITY ESSENTIALS</small></div><div class="product-info"><p class="tag">CYBERSECURITY</p><h3>Cybersecurity Essentials</h3><p>Understand the basics of protecting digital life.</p><span class="coming-soon">Coming soon</span></div></article>
-      </div>
-    </section>
-
-    <section class="about" id="about"><div><p class="eyebrow">ABOUT TECHORA</p><h2>Knowledge opens<br><span>new possibilities.</span></h2></div><p>TECHORA is a digital brand focused on making technology knowledge accessible through useful, easy-to-follow e-books. We aim to help curious minds learn new skills and take confident steps into the digital world.</p></section>
-    <section class="final-cta"><p class="eyebrow">START YOUR LEARNING JOURNEY</p><h2>Curiosity is your <span>superpower.</span></h2><a class="button" href="mailto:hello@techora.example">Get in touch <span>→</span></a></section>
-  </main>
-
-  <footer><a class="footer-brand" href="#home">TECHORA</a><span>Learn • Build • Innovate</span><small>© <span id="year"></span> TECHORA. All rights reserved.</small></footer>
-  <script src="script.js"></script>
-</body>
-</html>
+<div class="overlay" id="cartModal"><section class="modal cart-modal"><button class="close" data-close="cartModal">×</button><span class="eyebrow">YOUR SELECTION</span><h2>Shopping cart</h2><div id="cartItems"></div><div class="cart-total"><span>Total</span><strong id="cartTotal">$0.00</strong></div><button class="primary full" id="checkoutBtn">Continue to checkout</button><p class="fineprint">Checkout is a demonstration only. A payment provider must be connected before accepting real orders.</p></section></div>
+<div class="toast" id="toast"></div>
+<script src="app.js"></script>
+</body></html>
